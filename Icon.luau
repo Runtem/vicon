@@ -39,6 +39,9 @@ API:
 - Icon.onLeave(self: Icon, callback: () -> (): Icon
 	Sets the callback invoked when the mouse leaves the icon.
 
+- Icon.remove(self: Icon): Icon
+	Removes the icon. Duh.
+
 Properties:
 	Label: string?            The label of the button.
 	ImageId: string?          Vortex image asset ID.
@@ -115,6 +118,23 @@ function Icon.new(label: string?, imageId: string?, alignment: string?, iconType
 		OnEnter = noop,
 		OnLeave = noop,
 	}, Icon)
+
+	return self
+end
+
+function Icon.remove(self: Icon): Icon
+	if self.Connections then
+		for _, connection in self.Connections do
+			connection:Disconnect()
+		end
+
+		self.Connections = nil
+	end
+
+	if self.Icon then
+		self.Icon:Destroy()
+		self.Icon = nil
+	end
 
 	return self
 end

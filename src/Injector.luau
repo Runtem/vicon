@@ -11,6 +11,7 @@ local function getComponents(icon)
 	end
 
 	local button = icon.Icon:FindFirstChild("Icon")
+	local options = icon.Icon:FindFirstChild("Options")
 	local label = button and button:FindFirstChild("Label")
 	local image = button and button:FindFirstChild("Image")
 	local stroke = button and button:FindFirstChild("UIStroke")
@@ -22,6 +23,7 @@ local function getComponents(icon)
 
 	return {
 		button = button,
+		options = options,
 		label = label,
 		image = image,
 		stroke = stroke,
@@ -56,6 +58,7 @@ local function updateAppearance(icon, components)
 		end
 		if icon.Type == "dropdown" then
 			dropdown.Rotation = if icon.Toggled then 180 else 0
+			components.options.Visible = icon.Toggled
 		end
 	end
 end
@@ -113,6 +116,13 @@ function Injector.inject(icon)
 	end)
 
 	return mouseEnter, mouseLeave, mouseClick
+end
+
+function Injector.refresh(icon)
+	local components = getComponents(icon)
+	if components then
+		updateAppearance(icon, components)
+	end
 end
 
 return Injector

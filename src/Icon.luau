@@ -1,5 +1,5 @@
 --[[
-VIcon v1.1.0
+VIcon v1.1.1
 by @Runtem
 
 AI usage:

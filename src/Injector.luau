@@ -40,21 +40,28 @@ local function getState(icon)
 	return "inactive"
 end
 
+local function getBorderState(icon)
+	if icon.Hovered then
+		return "active"
+	else
+		return "inactive"
+	end
+end
+
 local function updateAppearance(icon, components)
 	local state = getState(icon)
+	local borderState = getBorderState(icon)
 	local color = Colors[state .. "Color"]
-	local transparency = Colors[state .. "Transparency"]
+	local borderColor = Colors[borderState .. "BorderColor"]
 
 	components.label.TextColor3 = color
-	components.label.TextTransparency = transparency
 	components.image.ImageColor3 = color
-	components.image.ImageTransparency = transparency
+	components.stroke.Color = borderColor
 
 	local dropdown = components.dropdown
 	if dropdown then
 		if state ~= "toggled" then
 			dropdown.ImageColor3 = color
-			dropdown.ImageTransparency = transparency
 		end
 		if icon.Type == "dropdown" then
 			dropdown.Rotation = if icon.Toggled then 180 else 0
@@ -69,7 +76,6 @@ local function setHovered(icon, hovered)
 		return
 	end
 
-	components.stroke.Enabled = hovered
 	icon.Hovered = hovered
 
 	if hovered then
